@@ -1,5 +1,7 @@
 "use client"
 import React from 'react';
+import { useRef } from 'react';
+import emailjs from 'emailjs-com';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 import Particles from 'react-tsparticles';
@@ -7,9 +9,9 @@ import { loadSlim } from 'tsparticles-slim';
 
 // ---------- Replace these with your real links and images ----------
 const SOCIALS = {
-  github: 'https://github.com/mohdzaid',
-  linkedin: 'https://www.linkedin.com/in/mohd-zaid',
-  email: 'mailto:mohdzaid@example.com',
+  github: 'https://github.com/GitZaidHub',
+  linkedin: 'https://www.linkedin.com/in/moh-zaid-9121ab268/',
+  email: 'mailto:mohdzaid035@gmail.com',
 };
 
 const PROJECTS = [
@@ -18,21 +20,21 @@ const PROJECTS = [
     desc: 'Smart career path predictor with a real-time AI interview assistant (voice + GPT).',
     tech: ['Next.js', 'React', 'Node', 'OpenAI', 'Web Speech API'],
     demo: '#',
-    repo: '#',
+    repo: 'https://github.com/GitZaidHub/MockMate',
   },
   {
     title: 'Real-Time Chat App',
     desc: 'Socket.io chat app with JWT auth and image sharing.',
     tech: ['React', 'Socket.io', 'MongoDB'],
-    demo: '#',
-    repo: '#',
+    demo: 'https://quicktalk-chatwebapp.onrender.com/',
+    repo: 'https://github.com/GitZaidHub/QuickTalk-ChatWebApp',
   },
   {
     title: 'Appify – Blog Platform',
     desc: 'Multi-user blog platform with JWT authentication and rich-text editor.',
     tech: ['MERN', 'Express', 'Tailwind'],
-    demo: '#',
-    repo: '#',
+    demo: 'https://writeblogvibe.netlify.app/',
+    repo: 'https://github.com/GitZaidHub/Appify-blogApp',
   },
 ];
 
@@ -46,6 +48,28 @@ const skills = [
 ];
 
 export default function Portfolio() {
+  const form = useRef();
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+
+    emailjs.sendForm(
+      "service_zdxnqtw",    // replace with EmailJS service ID
+      "template_0yrh1n6",   // replace with EmailJS template ID
+      form.current,
+      "a4mwky27C5pFgoqS2"     // replace with EmailJS public key
+    )
+    .then(
+      () => {
+        alert("✅ Message sent successfully!");
+        form.current.reset();
+      },
+      (error) => {
+        alert("❌ Failed to send message. Try again.");
+        console.error(error);
+      }
+    );
+  };
   const particlesInit = async (main) => {
     // using the "slim" build (smaller bundle) which is installed in package.json
     await loadSlim(main);
@@ -117,9 +141,9 @@ export default function Portfolio() {
             </div>
 
             <div className="mt-8 flex items-center gap-4">
-              <a href={SOCIALS.github} aria-label="GitHub" className="p-3 rounded-lg bg-slate-800/60 hover:scale-110 transform transition"><Github size={18} /></a>
-              <a href={SOCIALS.linkedin} aria-label="LinkedIn" className="p-3 rounded-lg bg-slate-800/60 hover:scale-110 transform transition"><Linkedin size={18} /></a>
-              <a href={SOCIALS.email} aria-label="Email" className="p-3 rounded-lg bg-slate-800/60 hover:scale-110 transform transition"><Mail size={18} /></a>
+              <a target='_blank' href={SOCIALS.github} aria-label="GitHub" className="p-3 rounded-lg bg-slate-800/60 hover:scale-110 transform transition"><Github size={18} /></a>
+              <a target='_blank' href={SOCIALS.linkedin} aria-label="LinkedIn" className="p-3 rounded-lg bg-slate-800/60 hover:scale-110 transform transition"><Linkedin size={18} /></a>
+              <a target='_blank' href={SOCIALS.email} aria-label="Email" className="p-3 rounded-lg bg-slate-800/60 hover:scale-110 transform transition"><Mail size={18} /></a>
             </div>
 
             <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 2, repeat: Infinity }} className="mt-10 text-slate-400 text-sm">↓ Scroll to explore</motion.div>
@@ -132,7 +156,7 @@ export default function Portfolio() {
               <p className="mt-2 text-slate-300 text-sm">AI Career Navigator — an AI-driven platform helping students plan careers and practice interviews with real-time voice AI.</p>
               <div className="mt-4 flex gap-3">
                 <a href="#" className="text-sm px-3 py-2 rounded-md bg-slate-900/50 hover:bg-slate-900/70">Live Demo</a>
-                <a href="https://github.com/GitZaidHub/MockMate" className="text-sm px-3 py-2 rounded-md border border-slate-700">Source</a>
+                <a target='_blank' href="https://github.com/GitZaidHub/MockMate" className="text-sm px-3 py-2 rounded-md border border-slate-700">Source</a>
               </div>
             </div>
           </motion.div>
@@ -148,8 +172,12 @@ export default function Portfolio() {
                 <p className="mt-2 text-slate-300 text-sm">{p.desc}</p>
                 <div className="mt-4 flex gap-2 flex-wrap text-xs text-slate-400">
                   {p.tech.map((t) => (
-                    <span key={t} className="px-2 py-1 rounded-md bg-slate-800/40">{t}</span>
+                    <span key={t} className="px-2 py-1 ">{t}</span>
                   ))}
+                <div className="mt-4 flex justify-center  gap-3">
+                <a target='_blank' href={p.demo} className="text-sm px-3 py-2 group-hover:text-[#12debc] transition rounded-md bg-slate-900/50 hover:bg-slate-900/70">Live Demo</a>
+                <a target='_blank' href={p.repo} className="text-sm px-3 py-2 group-hover:text-[#12debc] transition rounded-md border border-slate-700">Source</a>
+              </div>
                 </div>
               </motion.article>
             ))}
@@ -185,7 +213,7 @@ export default function Portfolio() {
             <h4 className="font-semibold">Quick Stats</h4>
             <div className="mt-3 text-sm text-slate-300 space-y-2">
               <div>🧑‍🎓 Final Year B.Tech (CSE)</div>
-              <div>💪 Gym-goer • Muscle gain</div>
+              <div>🤖 Learning GenAi/LLM</div>
               <div>🚀 AI & Full Stack Projects</div>
             </div>
           </div>
@@ -195,22 +223,49 @@ export default function Portfolio() {
         <section id="contact" className="mt-24">
           <h3 className="text-3xl font-bold mb-4">Contact</h3>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            <motion.form initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="p-6 rounded-xl bg-slate-900/40 border border-slate-800/60" onSubmit={(e) => { e.preventDefault(); alert('Thank you! Replace this with functional form logic.'); }}>
-              <div className="grid grid-cols-1 gap-4">
-                <input required placeholder="Your name" className="w-full px-4 py-3 rounded-md bg-slate-800/30 placeholder:text-slate-400" />
-                <input required type="email" placeholder="Your email" className="w-full px-4 py-3 rounded-md bg-slate-800/30 placeholder:text-slate-400" />
-                <textarea required rows={6} placeholder="Message" className="w-full px-4 py-3 rounded-md bg-slate-800/30 placeholder:text-slate-400" />
-                <button className="w-max px-5 py-2 rounded-md bg-gradient-to-r from-[#6C63FF] to-[#00C9A7] text-black font-medium hover:scale-105 transition-transform">Send Message</button>
-              </div>
-            </motion.form>
+            <motion.form
+          ref={form}
+          onSubmit={sendEmail}
+          initial={{ opacity: 0, x: -10 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="p-6 rounded-xl bg-slate-900/40 border border-slate-800/60"
+        >
+          <div className="grid grid-cols-1 gap-4">
+            <input
+              name="user_name"
+              required
+              placeholder="Your name"
+              className="w-full px-4 py-3 rounded-md bg-slate-800/30 placeholder:text-slate-400"
+            />
+            <input
+              name="user_email"
+              required
+              type="email"
+              placeholder="Your email"
+              className="w-full px-4 py-3 rounded-md bg-slate-800/30 placeholder:text-slate-400"
+            />
+            <textarea
+              name="message"
+              required
+              rows={6}
+              placeholder="Message"
+              className="w-full px-4 py-3 rounded-md bg-slate-800/30 placeholder:text-slate-400"
+            />
+            <button className="w-max px-5 py-2 rounded-md bg-gradient-to-r from-[#6C63FF] to-[#00C9A7] text-black font-medium hover:scale-105 transition-transform">
+              Send Message
+            </button>
+          </div>
+        </motion.form>
 
             <div className="p-6 rounded-xl bg-slate-900/40 border border-slate-800/60">
               <h4 className="font-semibold">Say hi 👋</h4>
               <p className="mt-2 text-slate-300">I’m available for freelance, internships, or full-time roles. Reach out on any of the platforms below.</p>
               <div className="mt-4 flex flex-col gap-3">
-                <a href={SOCIALS.email} className="inline-flex items-center gap-2 text-sm p-2 rounded-md hover:bg-slate-800/30"><Mail size={16} /> <span>mohdzaid@example.com</span></a>
-                <a href={SOCIALS.github} className="inline-flex items-center gap-2 text-sm p-2 rounded-md hover:bg-slate-800/30"><Github size={16} /> <span>github.com/mohdzaid</span></a>
-                <a href={SOCIALS.linkedin} className="inline-flex items-center gap-2 text-sm p-2 rounded-md hover:bg-slate-800/30"><Linkedin size={16} /> <span>linkedin.com/in/moh-zaid</span></a>
+                <a href={SOCIALS.email} className="inline-flex items-center gap-2 text-sm p-2 rounded-md hover:bg-slate-800/30"><Mail size={16} /> <span>mohzaid035@gmail.com</span></a>
+                <a href={SOCIALS.github} className="inline-flex items-center gap-2 text-sm p-2 rounded-md hover:bg-slate-800/30"><Github size={16} /> <span>GitZaidHub</span></a>
+                <a href={SOCIALS.linkedin} className="inline-flex items-center gap-2 text-sm p-2 rounded-md hover:bg-slate-800/30"><Linkedin size={16} /> <span>Moh-zaid</span></a>
               </div>
             </div>
           </div>
